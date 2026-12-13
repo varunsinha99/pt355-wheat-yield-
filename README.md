@@ -42,8 +42,8 @@ Place your files in `data/private/` (git-ignored), then either upload them in th
 
 ```bash
 python scripts/run_pipeline.py \
-  --satellite data/private/satellite_observations.csv \
-  --context   data/private/yield_weather.csv \
+  --satellite data/real/satellite_observations.csv \
+  --context   data/real/yield_weather.csv \
   --out-dir   outputs/run1
 ```
 
@@ -54,17 +54,9 @@ Then copy the measured numbers from `outputs/run1/RUN_RECORD.md` into `docs/EXPE
 **Satellite observations** — one row per field/date: `field_id`, `season`, `observation_date`, `red_reflectance` (B4), `nir_reflectance` (B8). Both bands on the same scale.
 **Yield and weather** — one row per field-season: `field_id`, `season`, `yield` (single consistent unit), optional numeric seasonal weather columns, optional `forecast_cutoff_date`. Aggregate daily weather to the season first. Season labels must match exactly across files (`2022-23` ≠ `2022/23`; the audit tells you when keys do not match).
 
-## Earth Engine extraction (optional, not executed)
+## Earth Engine extraction
 
-```bash
-python -m pip install -r requirements-gee.txt
-earthengine authenticate             # credentials stay in your environment, never in the repo
-python scripts/export_sentinel2_gee.py --project YOUR_GCP_PROJECT \
-  --asset projects/YOUR_GCP_PROJECT/assets/wheat_fields \
-  --start 2022-11-01 --end 2023-05-01 --season 2022-23
-```
-
-The script exports `field_id, season, observation_date, red_reflectance, nir_reflectance` (0–1 scale) to Drive with SCL cloud/shadow/snow masking. **It has not been run** (no credentials or field polygons available); test on one field and inspect the CSV first.
+The study data was exported with `scripts/export_sentinel2_districts.js` in the Earth Engine Code Editor (15 districts, 5 km radius). `scripts/export_sentinel2_gee.py` is an alternative for field polygons and has not been run.
 
 ## Repository layout
 
@@ -100,3 +92,4 @@ Phase I report *PT355 – Sentinel-2 NDVI Time-Series Analysis for Wheat Crop He
 ## Reproducing the results
 
 The district yield file is not redistributed because its licence is not verified. To rerun, supply your own yield_weather.csv in data/real/ (columns: see data/templates/).
+
