@@ -1,8 +1,18 @@
-# PT355 — Sentinel-2 NDVI Wheat Crop Health and Yield Forecasting
+﻿# PT355 — Sentinel-2 NDVI Wheat Crop Health and Yield Forecasting
 
-A Python prototype implementing the Phase I methodology: compute field-season NDVI summaries from Sentinel-2 red/NIR reflectance, join them with seasonal yield and weather data, and compare regression models under leakage-aware validation.
+A Python pipeline and Streamlit app that: compute field-season NDVI summaries from Sentinel-2 red/NIR reflectance, join them with seasonal yield and weather data, and compare regression models under leakage-aware validation.
 
-> **Data integrity.** No Phase II dataset, source code, or measured results were supplied; the only data files are header-only templates. The repository contains **no research data and no reported accuracy**. Tests use in-memory software fixtures that are not wheat data. Every result must come from your own documented data via the app or `scripts/run_pipeline.py`.
+## Results
+
+Data: 30 district-seasons (15 districts in Punjab, Haryana and Uttar Pradesh; Rabi 2018-19 and 2019-20), 1,738 Sentinel-2 rows and NASA POWER weather. Lower error is better.
+
+| Model | Holdout RMSE (t/ha), 4 unseen districts | Spatio-temporal CV RMSE (t/ha), 10 folds |
+|---|---|---|
+| Mean baseline | 0.716 | 0.665 |
+| Random Forest | 0.538 | 0.712 |
+| XGBoost | 0.503 | 0.673 |
+
+**What this means:** XGBoost beat the baseline on unseen districts, but not meaningfully when both district and season were held out. Two seasons are too few for reliable forecasting.
 
 ## What is implemented (verified by tests, see `docs/TESTING.md`)
 
@@ -64,18 +74,19 @@ src/processing.py               validation, NDVI, aggregation, fusion, quality r
 src/modeling.py                 models, holdout, grouped CV, feature-set comparison
 scripts/run_pipeline.py         headless run + RUN_RECORD.md
 scripts/export_sentinel2_gee.py optional Earth Engine extraction (unverified)
-data/templates/                 header-only templates;  data/private/ = your data (git-ignored)
+data/templates/                 data/real/ = study inputs; data/templates/ = headers only
 tests/                          30 tests; fixtures.py = software fixtures only
 docs/                           report, architecture, testing, results, traceability, demo/viva, provenance
 ```
 
 ## Limitations
 
-- No empirical result exists yet; XGBoost is evaluated only if installed.
-- Small samples give unstable scores; no confidence intervals or uncertainty modelling are implemented.
-- Neighbouring-field spatial autocorrelation is not modelled; field/season grouping reduces but does not eliminate leakage.
-- Earth Engine export, Streamlit Cloud deployment and GitHub upload have not been done.
-- No irrigation/fertilizer advice, no real-time monitoring.
+- Only 30 rows over 2 seasons, so scores are unstable; no confidence intervals.
+- Under spatio-temporal validation the models show no meaningful gain over the mean baseline.
+- NDVI comes from a 5 km radius circle per district with cloud masking but no wheat mask, so other land cover can be included.
+- Yield is reported per district, which a 5 km circle does not fully represent.
+- Neighbouring-district spatial correlation is not modelled.
+- The Streamlit app is not deployed yet.
 
 ## Deployment (not performed)
 
@@ -84,3 +95,8 @@ Streamlit Community Cloud: push to GitHub, entry point `app.py`, dependencies fr
 ## Academic source
 
 Phase I report *PT355 – Sentinel-2 NDVI Time-Series Analysis for Wheat Crop Health Monitoring and Yield Forecasting* (IILM University, May 2026).
+
+
+## Reproducing the results
+
+The district yield file is not redistributed because its licence is not verified. To rerun, supply your own yield_weather.csv in data/real/ (columns: see data/templates/).

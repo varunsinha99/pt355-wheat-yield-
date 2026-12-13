@@ -1,18 +1,17 @@
-# Data provenance checklist (to be completed by the team — intentionally blank)
+﻿# Data provenance
 
-| Question | Answer |
+| Item | Detail |
 |---|---|
-| Kaggle (or other) dataset name, URL, version, access date | |
-| Licence / terms; attribution text | |
-| Is the crop wheat only? How was it filtered? | |
-| Yield column name and unit (t/ha, kg/ha, …) | |
-| Weather variables, source, and how aggregated to one row per field-season | |
-| Do records have coordinates/field polygons? CRS? | |
-| Season definition (sowing–harvest dates) and label format | |
-| Sentinel-2 collection, date window, cloud filter, mask classes, scale (10 m) | |
-| Reflectance scale (0–1 or 0–10000) and processing baseline | |
-| Known gaps, imputed values, outliers removed (and why) | |
-| Any column derived from yield (production, area×yield)? | |
-| Who verified field-ID and season matching between files? | |
+| Satellite | COPERNICUS/S2_SR_HARMONIZED via Google Earth Engine |
+| Date window | 15 Nov to 15 Apr |
+| Cloud handling | Scenes under 20% cloud; SCL cloud/shadow mask |
+| Reflectance | Bands B4 and B8, scaled to 0-1 |
+| Area | 5 km radius circle per district; no wheat mask |
+| Weather | NASA POWER (AG): total rainfall, mean temperature, mean solar irradiance per season |
+| Yield source | Kaggle district-level India crop production CSV; exact URL not recorded |
+| Yield licence and access date | Licence not verified; raw and derived yield files are not redistributed here |
+| Crop filter | Rabi wheat, district level, t/ha |
+| Seasons with yield | 2018-19, 2019-20 |
 
-Keep private data in `data/private/` (git-ignored). Do not publish data you are not licensed to redistribute.
+Contains modified Copernicus Sentinel data (2018-2021). Weather: NASA POWER (https://power.larc.nasa.gov/).
+

@@ -1,29 +1,35 @@
-# Experimental results
+﻿# Experimental results
 
-## Status: PENDING — no real dataset was available
+Measured on 13 Dec 2026 with `scripts/run_pipeline.py` (Python 3.12.4, scikit-learn 1.10.0, XGBoost 3.4.1). Full log: `docs/run1/RUN_RECORD.md`.
 
-No Phase II data, code or outputs were supplied (the only data files received were header-only templates). Therefore **there are no dataset sizes, MAE, RMSE or R² values to report**, and none are invented here. Scores obtained from `tests/fixtures.py` are software-test artefacts and must never be reported.
+## Data
 
-## How to fill this in
+- 15 districts, seasons 2018-19 and 2019-20: 30 fused field-seasons
+- 1,738 satellite rows; 631 same-day rows merged; 1,107 observations used
+- 15 field-seasons had imagery but no yield and were excluded
+- Yield unit: t/ha (min 3.16, median 4.74, max 5.80)
 
-1. Put your files in `data/private/` and run `python scripts/run_pipeline.py --satellite … --context … --out-dir outputs/run1`.
-2. Copy from `outputs/run1/RUN_RECORD.md` (it already contains file SHA-256 hashes, software versions, counts, split design and metrics):
+## Field-grouped holdout (22 train, 8 test rows, 4 unseen districts)
 
-| Item | Value (to be filled) |
-|---|---|
-| Data source, access date, licence | |
-| Study region and seasons | |
-| Yield variable and **unit** | |
-| Fields / seasons / fused field-seasons | |
-| Rows excluded by reason (from data-quality report) | |
-| Reflectance scale and cloud-mask choice | |
-| Weather variables and aggregation | |
-| Validation scheme (field / season / spatio-temporal) and folds | |
-| Mean baseline: MAE / RMSE / R² | |
-| Random Forest: MAE / RMSE / R² | |
-| XGBoost: MAE / RMSE / R² (or "not installed") | |
-| Satellite-only vs weather-only vs combined (same folds) | |
-| Fold-to-fold spread and limitations | |
+| Model | MAE | RMSE | R² |
+|---|---|---|---|
+| Mean baseline | 0.625 | 0.716 | -0.456 |
+| Random Forest | 0.465 | 0.538 | 0.179 |
+| XGBoost | 0.411 | 0.503 | 0.280 |
 
-## Interpretation rules
-MAE/RMSE share the yield unit; R² is unitless and may be negative. A model is only interesting if it beats the mean baseline under the strictest scheme the data allow. Differences smaller than the fold-to-fold spread are not evidence. Do not generalise beyond the represented fields and seasons, and do not claim NDVI "causes" yield.
+## Spatio-temporal CV (10 folds)
+
+| Model | MAE | RMSE | R² |
+|---|---|---|---|
+| Mean baseline | 0.531 | 0.665 | -0.307 |
+| Random Forest | 0.586 | 0.712 | -0.498 |
+| XGBoost | 0.542 | 0.673 | -0.339 |
+
+## Feature sets, XGBoost, same folds (RMSE)
+
+Satellite only 0.837, weather only 0.711, combined 0.673.
+
+## Reading these numbers
+
+The holdout gain rests on 8 test rows. Under the strictest validation no model meaningfully beats the mean baseline. Do not generalise beyond these districts and seasons.
+
