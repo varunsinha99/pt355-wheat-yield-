@@ -8,10 +8,11 @@
 | Reflectance | Bands B4 and B8, scaled to 0-1 |
 | Area | 5 km radius circle per district; no wheat mask |
 | Weather | NASA POWER (AG): total rainfall, mean temperature, mean solar irradiance per season |
-| Yield source | Kaggle district-level India crop production CSV; exact URL not recorded |
+| Yield source | India Agriculture Crop Production (Kaggle, uploader pyatakov): https://www.kaggle.com/datasets/pyatakov/india-agriculture-crop-production |
 | Yield licence and access date | Licence not verified; raw and derived yield files are not redistributed here |
 | Crop filter | Rabi wheat, district level, t/ha |
 | Seasons with yield | 2018-19, 2019-20 |
 
 Contains modified Copernicus Sentinel data (2018-2021). Weather: NASA POWER (https://power.larc.nasa.gov/).
+
 
