@@ -4,7 +4,7 @@ A Python pipeline and Streamlit app that: compute field-season NDVI summaries fr
 
 ## Results
 
-Data: 30 district-seasons (15 districts in Punjab, Haryana and Uttar Pradesh; Rabi 2018-19 and 2019-20), 1,738 Sentinel-2 rows and NASA POWER weather. Lower error is better.
+Data: 30 district-seasons (15 districts in Punjab, Haryana and Uttar Pradesh; Rabi 2018-19 and 2019-20), 1,107 Sentinel-2 observations used (1,738 exported rows) and NASA POWER weather. Lower error is better.
 
 | Model | Holdout RMSE (t/ha), 4 unseen districts | Spatio-temporal CV RMSE (t/ha), 10 folds |
 |---|---|---|
@@ -38,7 +38,7 @@ streamlit run app.py                 # open the printed local URL
 
 ## Run on your real data
 
-Place your files in `data/private/` (git-ignored), then either upload them in the app or run:
+Place your yield file in `data/real/`, then either upload them in the app or run:
 
 ```bash
 python scripts/run_pipeline.py \
@@ -68,7 +68,7 @@ scripts/run_pipeline.py         headless run + RUN_RECORD.md
 scripts/export_sentinel2_gee.py optional Earth Engine extraction (unverified)
 data/templates/                 data/real/ = study inputs; data/templates/ = headers only
 tests/                          30 tests; fixtures.py = software fixtures only
-docs/                           report, architecture, testing, results, traceability, demo/viva, provenance
+docs/                           architecture, testing, results, provenance
 ```
 
 ## Limitations
@@ -92,4 +92,5 @@ Phase I report *PT355 – Sentinel-2 NDVI Time-Series Analysis for Wheat Crop He
 ## Reproducing the results
 
 The district yield file is not redistributed because its licence is not verified. To rerun, supply your own yield_weather.csv in data/real/ (columns: see data/templates/).
+
 
